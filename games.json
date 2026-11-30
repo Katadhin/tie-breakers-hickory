@@ -1,14 +1,12 @@
 [
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Falcons at Vikings","t":"1:00 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Ravens at Texans","t":"1:00 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Saints at Bengals","t":"1:00 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Giants at Colts","t":"1:00 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Patriots at Chargers","t":"4:05 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Commanders at Cardinals","t":"4:25 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Seahawks at 49ers","t":"4:25 PM"},
-  {"d":"2026-11-29","lg":"NFL","c":"nfl","m":"Raiders at Browns","t":"8:20 PM · SNF"},
   {"d":"2026-11-30","lg":"NFL","c":"nfl","m":"Panthers at Buccaneers","t":"8:15 PM · MNF"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"South Carolina at NC State","t":"7:00 PM · ACC/SEC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Arkansas at North Carolina","t":"7:30 PM · ACC/SEC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Duke at Florida","t":"9:30 PM · ACC/SEC Challenge"}
+  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"South Carolina at NC State","t":"7:00 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Arkansas at North Carolina","t":"7:30 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Texas at Louisville","t":"9:00 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Wake Forest at LSU","t":"9:00 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Duke at Florida","t":"9:30 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Kentucky at Virginia","t":"7:15 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Vanderbilt at Notre Dame","t":"7:15 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Alabama at Miami","t":"9:15 PM · SEC/ACC Challenge"},
+  {"d":"2026-12-03","lg":"NFL","c":"nfl","m":"Chiefs at Rams","t":"8:15 PM · TNF"}
 ]
