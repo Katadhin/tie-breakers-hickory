@@ -87,7 +87,7 @@
   .game{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
   .game.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
   .lg{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#3a3a42;border-radius:3px;padding:4px 8px;flex:none;min-width:48px;text-align:center}
-  .lg.nfl{background:#15548c}.lg.cfb{background:#7a5f14}.lg.cbb{background:#b4531a}
+  .lg.nfl{background:#15548c}.lg.cfb{background:#7a5f14}.lg.cbb{background:#b4531a}.lg.lr{background:#a8182a}
   .matchup{font-family:var(--cond);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.3px}
   .when{font-family:var(--cond);color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
   .when .live{color:var(--red2);font-weight:700}
@@ -471,14 +471,14 @@
   // ---- On Our Screens: reads games.json; flips to "On Now" at kickoff (ET), re-checked each minute ----
   function ymd(dt){ return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var GWINDOW={nfl:210,cfb:210,cbb:150}; // minutes a game stays "on"
+  var GWINDOW={nfl:210,cfb:210,cbb:150,lr:150}; // minutes a game stays "on"
   function startOf(g,ref){
     var m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(g.t||''); if(!m) return null;
     var hr=(+m[1])%12; if(/pm/i.test(m[3])) hr+=12;
     var d=new Date(ref); d.setHours(hr,+m[2],0,0); return d;
   }
   function card(g,mode){
-    var c=(g.c==='nfl'||g.c==='cfb'||g.c==='cbb')?g.c:'';
+    var c=(g.c==='nfl'||g.c==='cfb'||g.c==='cbb'||g.c==='lr')?g.c:'';
     var when = mode==='live' ? '<span class="live"><span class="livedot" aria-hidden="true"></span>On Now</span>'
              : mode==='today' ? '<span class="live">Tonight</span> · '+esc(g.t)
              : esc(g.t);
@@ -519,11 +519,15 @@
     {d:'2026-11-27',lg:'CFB',c:'cfb',m:'Texas A&M at Texas',t:'7:30 PM'},
     {d:'2026-11-27',lg:'NFL',c:'nfl',m:'Steelers at Broncos',t:'3:00 PM'}
   ];
-  var GAMES_DATA=DEFAULT_GAMES;
-  function draw(){ render(GAMES_DATA); }
+  var GAMES_DATA=DEFAULT_GAMES, LR_SCREEN=[];
+  function isLR(g){ return /lenoir-rhyne/i.test(g.m||''); }
+  function draw(){ render(GAMES_DATA.filter(function(g){return !isLR(g);}).concat(LR_SCREEN)); }
   fetch('games.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
     .then(function(j){ if(Array.isArray(j)&&j.length) GAMES_DATA=j; draw(); })
     .catch(function(){ draw(); });
+  fetch('lr-games.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
+    .then(function(j){ if(Array.isArray(j)){ LR_SCREEN=j.filter(function(x){return !x.h && !x.n;}).map(function(x){ return {d:x.d, lg:'LR', c:'lr', m:'Lenoir-Rhyne at '+x.opp+' ('+x.tm+')', t:x.t}; }); draw(); } })
+    .catch(function(){});
   setInterval(draw, 60000);
 
   // ---- Simple hash router for Privacy / Terms ----
