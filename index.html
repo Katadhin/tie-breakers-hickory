@@ -86,11 +86,13 @@
   @media(max-width:720px){.games{grid-template-columns:1fr}}
   .game{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
   .game.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+  .game.lr{border-color:#a8182a;background:rgba(168,24,42,.14)}
   .lg{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#3a3a42;border-radius:3px;padding:4px 8px;flex:none;min-width:48px;text-align:center}
   .lg.nfl{background:#15548c}.lg.cfb{background:#7a5f14}.lg.cbb{background:#b4531a}.lg.lr{background:#a8182a}
   .matchup{font-family:var(--cond);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.3px}
   .when{font-family:var(--cond);color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
   .when .live{color:var(--red2);font-weight:700}
+  .when .day{color:#cfcfca;font-weight:700}
   .livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red2);margin-right:6px;animation:pulse 1.4s ease-in-out infinite}
   .game.liveon{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2) inset}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -477,12 +479,15 @@
     var hr=(+m[1])%12; if(/pm/i.test(m[3])) hr+=12;
     var d=new Date(ref); d.setHours(hr,+m[2],0,0); return d;
   }
+  function dlabel(d){ var p=(d||'').split('-'); if(p.length<3) return ''; var dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); var DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return DW[dt.getUTCDay()]+' '+MO[+p[1]-1]+' '+(+p[2]); }
+  function tmin(g){ var m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(g.t||''); if(!m) return 0; var hr=(+m[1])%12; if(/pm/i.test(m[3])) hr+=12; return hr*60+(+m[2]); }
+  function byDate(a,b){ return a.d<b.d?-1:(a.d>b.d?1:tmin(a)-tmin(b)); }
   function card(g,mode){
     var c=(g.c==='nfl'||g.c==='cfb'||g.c==='cbb'||g.c==='lr')?g.c:'';
     var when = mode==='live' ? '<span class="live"><span class="livedot" aria-hidden="true"></span>On Now</span>'
              : mode==='today' ? '<span class="live">Tonight</span> · '+esc(g.t)
-             : esc(g.t);
-    return '<div class="game'+(mode==='future'?'':' hot')+(mode==='live'?' liveon':'')+'"><span class="lg '+c+'">'+esc(g.lg)+'</span>'
+             : '<span class="day">'+esc(dlabel(g.d))+'</span> · '+esc(g.t);
+    return '<div class="game'+(mode==='future'?'':' hot')+(mode==='live'?' liveon':'')+(g.c==='lr'?' lr':'')+'"><span class="lg '+c+'">'+esc(g.lg)+'</span>'
       +'<div><div class="matchup">'+esc(g.m)+'</div><div class="when">'+when+'</div></div></div>';
   }
   function render(GAMES){
@@ -503,8 +508,12 @@
     var tg=document.getElementById('tonightGroup');
     if(tg) tg.innerHTML=tonight.length?'<div class="groupL">'+(live.length?'On Now &amp; Tonight':'On Tonight')+'</div><div class="games">'+tonight.join('')+'</div>':'';
     var upcoming=GAMES.filter(function(g){return g.d>today;});
+    upcoming.sort(byDate);
+    var lrUp=upcoming.filter(function(g){return g.c==='lr';}).slice(0,2);
+    var others=upcoming.filter(function(g){return g.c!=='lr';}).slice(0,6);
+    var show=lrUp.concat(others); show.sort(byDate); show=show.slice(0,8);
     var ug=document.getElementById('upcomingGroup');
-    if(ug) ug.innerHTML=upcoming.length?'<div class="groupL">Coming Up</div><div class="games">'+upcoming.slice(0,6).map(function(g){return card(g,'future');}).join('')+'</div>':'';
+    if(ug) ug.innerHTML=show.length?'<div class="groupL">Coming Up</div><div class="games">'+show.map(function(g){return card(g,'future');}).join('')+'</div>':'';
   }
   var DEFAULT_GAMES=[
     {d:'2026-11-25',lg:'CBB',c:'cbb',m:'Duke at UConn',t:'7:00 PM'},
