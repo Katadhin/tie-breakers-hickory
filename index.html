@@ -145,6 +145,7 @@
   .lrrow.home .lro{color:var(--green)}
   .lrw{letter-spacing:.5px;text-transform:uppercase;color:#a9a9a4}
   .lrt{color:#a9a9a4;white-space:nowrap}
+  .lrtm{display:inline-block;min-width:16px;text-align:center;font-size:11px;font-weight:700;color:var(--red2);border:1px solid var(--line);border-radius:4px;padding:1px 4px;margin-right:7px;vertical-align:middle}
   .socials{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
   .socials a{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:14px;border:1px solid var(--line);border-radius:4px;padding:9px 15px}
   .socials a:hover{border-color:var(--red2);color:#fff}
@@ -323,10 +324,10 @@
       <div class="lrsched">
         <div class="lrsched-head">
           <p class="kicker" style="margin:0">Catch the Bears</p>
-          <span class="badge">LR Men's Basketball</span>
+          <span class="badge">LR Basketball</span>
         </div>
         <div id="lrGames" class="lrgames"><p class="fine">Loading the Bears&rsquo; schedule&hellip;</p></div>
-        <p class="fine">Home games are a short walk away at Shuford Memorial Arena. Ask us to put the away games up on the screens. Full slate at <a class="ilink" href="https://lrbears.com/sports/mens-basketball/schedule">lrbears.com</a>.</p>
+        <p class="fine"><strong>M</strong> men&rsquo;s, <strong>W</strong> women&rsquo;s. Home games are a short walk away at Shuford Memorial Arena; ask us to put the away games up on the screens. Full schedules at <a class="ilink" href="https://lrbears.com">lrbears.com</a>.</p>
       </div>
     </div>
   </section>
@@ -556,14 +557,17 @@
     var el=document.getElementById('lrGames'); if(!el) return;
     var todayK=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
     var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function mins(t){ var m=t.match(/(\d+):(\d+)\s*(AM|PM)/i); if(!m) return 0; var h=(+m[1])%12+(/pm/i.test(m[3])?12:0); return h*60+(+m[2]); }
     fetch('lr-games.json').then(function(r){return r.json();}).then(function(g){
-      var up=(g||[]).filter(function(x){return x.d>=todayK;}).slice(0,5);
+      var up=(g||[]).filter(function(x){return x.d>=todayK;});
+      up.sort(function(a,b){ return a.d<b.d?-1:(a.d>b.d?1:mins(a.t)-mins(b.t)); });
+      up=up.slice(0,8);
       if(!up.length){ el.innerHTML='<p class="fine">Season’s wrapped. See the Bears’ schedule for what’s next.</p>'; return; }
       el.innerHTML=up.map(function(x){
         var p=x.d.split('-'), dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
         var when=DOW[dt.getUTCDay()]+' '+MON[+p[1]-1]+' '+(+p[2]);
-        var who=(x.h?'vs ':'at ')+x.opp;
-        return '<div class="lrrow'+(x.h?' home':'')+'"><span class="lrw">'+when+'</span><span class="lro">'+who+'</span><span class="lrt">'+x.t+'</span></div>';
+        var who=((x.h||x.n)?'vs ':'at ')+x.opp;
+        return '<div class="lrrow'+(x.h?' home':'')+'"><span class="lrw">'+when+'</span><span class="lro"><span class="lrtm">'+x.tm+'</span>'+who+'</span><span class="lrt">'+x.t+'</span></div>';
       }).join('');
     }).catch(function(){ el.innerHTML='<p class="fine">See the Bears’ schedule on lrbears.com.</p>'; });
   })();
