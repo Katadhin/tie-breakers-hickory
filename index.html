@@ -139,7 +139,10 @@
   .hours-week div.today b{color:var(--green)}
   .hours-week div.today span:first-child{color:var(--green)}
   .hours-week div .cl{color:var(--red2)}
-  .lrsched{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .lrsched{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;position:relative;overflow:hidden}
+  .lrwm{position:absolute;right:-12px;top:4px;width:160px;opacity:.09;pointer-events:none;z-index:0}
+  .lrsched-head,.lrsched .lrgames,.lrsched .lrpartner,.lrsched .fine{position:relative;z-index:1}
+  .lrpartner{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--red2);font-size:12px;margin:12px 0 0}
   .lrsched-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .lrhead-l{display:flex;align-items:center;gap:10px}
   .lrbear{width:42px;height:auto;flex:none}
@@ -326,11 +329,13 @@
       <p class="body">We sit a few hundred yards from campus, so the red and white already feels at home. An LR helmet rides the steel above the floor, framed Lenoir-Rhyne jerseys and a supporter pennant run the wall, and the college down the road has a standing seat in the house. On opening night the word was already out: LR is in the house.</p>
       <p class="body">Game day, graduation weekend, or a Tuesday after class, this is the corner by campus. Walk over, pull up a stool, and put the red and white up on the screens.</p>
       <div class="lrsched">
+        <img class="lrwm" src="photos/lr-bear.png" alt="" aria-hidden="true">
         <div class="lrsched-head">
           <div class="lrhead-l"><img class="lrbear" src="photos/lr-bear.png" alt="Lenoir-Rhyne Bears logo"><p class="kicker" style="margin:0">Catch the Bears</p></div>
           <span class="badge">LR Basketball</span>
         </div>
         <div id="lrGames" class="lrgames"><p class="fine">Loading the Bears&rsquo; schedule&hellip;</p></div>
+        <p class="lrpartner">Proud partner of Lenoir-Rhyne Athletics</p>
         <p class="fine"><strong>M</strong> men&rsquo;s, <strong>W</strong> women&rsquo;s. Home games are a short walk away at Shuford Memorial Arena; ask us to put the away games up on the screens. Full schedules at <a class="ilink" href="https://lrbears.com">lrbears.com</a>.</p>
       </div>
     </div>
