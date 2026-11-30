@@ -137,6 +137,14 @@
   .hours-week div.today b{color:var(--green)}
   .hours-week div.today span:first-child{color:var(--green)}
   .hours-week div .cl{color:var(--red2)}
+  .lrsched{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .lrsched-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .lrgames{font-family:var(--cond);font-size:16px}
+  .lrrow{display:grid;grid-template-columns:96px 1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:#d3d3ce}
+  .lrrow.home{color:#fff}
+  .lrrow.home .lro{color:var(--green)}
+  .lrw{letter-spacing:.5px;text-transform:uppercase;color:#a9a9a4}
+  .lrt{color:#a9a9a4;white-space:nowrap}
   .socials{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
   .socials a{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:14px;border:1px solid var(--line);border-radius:4px;padding:9px 15px}
   .socials a:hover{border-color:var(--red2);color:#fff}
@@ -312,6 +320,14 @@
       <img class="band" src="photos/tie-breakers-lr-helmet.jpg" alt="A Lenoir-Rhyne football helmet on a steel shelf at Tie Breakers, games playing on the screens behind it">
       <p class="body">We sit a few hundred yards from campus, so the red and white already feels at home. An LR helmet rides the steel above the floor, framed Lenoir-Rhyne jerseys and a supporter pennant run the wall, and the college down the road has a standing seat in the house. On opening night the word was already out: LR is in the house.</p>
       <p class="body">Game day, graduation weekend, or a Tuesday after class, this is the corner by campus. Walk over, pull up a stool, and put the red and white up on the screens.</p>
+      <div class="lrsched">
+        <div class="lrsched-head">
+          <p class="kicker" style="margin:0">Catch the Bears</p>
+          <span class="badge">LR Men's Basketball</span>
+        </div>
+        <div id="lrGames" class="lrgames"><p class="fine">Loading the Bears&rsquo; schedule&hellip;</p></div>
+        <p class="fine">Home games are a short walk away at Shuford Memorial Arena. Ask us to put the away games up on the screens. Full slate at <a class="ilink" href="https://lrbears.com/sports/mens-basketball/schedule">lrbears.com</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -534,6 +550,23 @@
     var bi=0;
     setInterval(function(){ bg[bi].classList.remove('on'); bi=(bi+1)%bg.length; bg[bi].classList.add('on'); }, 5000);
   }
+
+  // ---- Catch the Bears: LR men's basketball (static season JSON, self-pruning) ----
+  (function(){
+    var el=document.getElementById('lrGames'); if(!el) return;
+    var todayK=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+    var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    fetch('lr-games.json').then(function(r){return r.json();}).then(function(g){
+      var up=(g||[]).filter(function(x){return x.d>=todayK;}).slice(0,5);
+      if(!up.length){ el.innerHTML='<p class="fine">Season’s wrapped. See the Bears’ schedule for what’s next.</p>'; return; }
+      el.innerHTML=up.map(function(x){
+        var p=x.d.split('-'), dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+        var when=DOW[dt.getUTCDay()]+' '+MON[+p[1]-1]+' '+(+p[2]);
+        var who=(x.h?'vs ':'at ')+x.opp;
+        return '<div class="lrrow'+(x.h?' home':'')+'"><span class="lrw">'+when+'</span><span class="lro">'+who+'</span><span class="lrt">'+x.t+'</span></div>';
+      }).join('');
+    }).catch(function(){ el.innerHTML='<p class="fine">See the Bears’ schedule on lrbears.com.</p>'; });
+  })();
 })();
 </script>
 </body>
