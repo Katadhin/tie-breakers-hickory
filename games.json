@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"South Carolina at NC State","t":"7:00 PM · SEC/ACC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Arkansas at North Carolina","t":"7:30 PM · SEC/ACC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Texas at Louisville","t":"9:00 PM · SEC/ACC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Wake Forest at LSU","t":"9:00 PM · SEC/ACC Challenge"},
-  {"d":"2026-12-01","lg":"CBB","c":"cbb","m":"Duke at Florida","t":"9:30 PM · SEC/ACC Challenge"},
   {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Kentucky at Virginia","t":"7:15 PM · SEC/ACC Challenge"},
   {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Vanderbilt at Notre Dame","t":"7:15 PM · SEC/ACC Challenge"},
   {"d":"2026-12-02","lg":"CBB","c":"cbb","m":"Alabama at Miami","t":"9:15 PM · SEC/ACC Challenge"},
   {"d":"2026-12-03","lg":"NFL","c":"nfl","m":"Chiefs at Rams","t":"8:15 PM · TNF"},
   {"d":"2026-12-04","lg":"CFB","c":"cfb","m":"Jacksonville State at Liberty","t":"6:00 PM · C-USA title"},
   {"d":"2026-12-04","lg":"CFB","c":"cfb","m":"Texas Tech vs Utah","t":"8:00 PM · Big 12 title"},
-  {"d":"2026-12-04","lg":"CFB","c":"cfb","m":"San Diego State at Boise State","t":"8:00 PM · Mtn West title"}
+  {"d":"2026-12-04","lg":"CFB","c":"cfb","m":"San Diego State at Boise State","t":"8:00 PM · Pac-12 title"},
+  {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"Wake Forest vs Miami","t":"12:00 PM · ACC title"},
+  {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"Toledo vs Buffalo","t":"12:00 PM · MAC title"},
+  {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"Texas vs Georgia","t":"4:00 PM · SEC title"},
+  {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"North Texas at UTSA","t":"8:00 PM · AAC title"},
+  {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"UCLA vs Indiana","t":"8:00 PM · Big Ten title"}
 ]
