@@ -108,6 +108,10 @@
 
   .beer{display:flex;gap:26px;align-items:center;background:linear-gradient(135deg,#1a1116,#141418);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:28px}
   .beer img{width:140px;flex:none;border-radius:6px}
+  .beerpic{position:relative;width:140px;height:180px;flex:none;border-radius:6px;overflow:hidden}
+  .beerpic .bf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+  .beerpic .bf.on{opacity:1}
+  @media(prefers-reduced-motion:reduce){.beerpic .bf{transition:none}}
   @media(max-width:560px){.beer{flex-direction:column;text-align:center}}
   .beer .abv{font-family:var(--disp);color:var(--red2);font-size:28px;line-height:1}
   .beerlist{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -268,14 +272,17 @@
       <img class="band" src="photos/tie-breakers-waltrip-bar.jpg" alt="The Michael Waltrip Signature Bar wall at Tie Breakers, beside a Lenoir-Rhyne pennant and framed jerseys">
       <div class="grid">
         <div>
-          <p class="body">Pull up to the Michael Waltrip Signature Bar, where the checkered flag meets the bar rail. A signed Michael Waltrip Brewing Co. portrait presides over the room, and the full Michael Waltrip Brewing Co. lineup is on hand, led by the double lager called The Big One.</p>
+          <p class="body">Pull up to the Michael Waltrip Signature Bar, where the checkered flag meets the bar rail. A signed Michael Waltrip Brewing Co. portrait presides over the room, and the full Michael Waltrip Brewing Co. lineup pours on draft, led by the double lager called The Big One.</p>
           <div class="beer">
-            <img src="photos/tie-breakers-big-one.jpg" alt="A can of Michael Waltrip Brewing Co. The Big One double lager">
+            <div class="beerpic" id="beerPic">
+              <img class="bf on" src="photos/tie-breakers-big-one.jpg" alt="A can of Michael Waltrip Brewing Co. The Big One double lager">
+              <img class="bf" src="photos/tie-breakers-talladega.jpg" alt="Cans of Michael Waltrip Brewing Co. Talladega Light">
+            </div>
             <div>
-              <div class="abv">8% ABV</div>
-              <p class="body" style="margin:6px 0 8px"><strong>The Big One</strong> · Double Lager, the flagship from <a class="ilink" href="https://michaelwaltripbrewing.com">Michael Waltrip Brewing Co.</a></p>
-              <p class="fine" style="margin:0 0 6px">Also pouring from MWB</p>
-              <ul class="beerlist"><li>Talladega Light · 4.2%</li><li>Bristol Sunshine · Tangerine Ale · 4.5%</li><li>High Banx</li></ul>
+              <div class="abv" id="beerAbv">8% ABV</div>
+              <p class="body" id="beerName" style="margin:6px 0 8px"><strong>The Big One</strong> · Double Lager</p>
+              <p class="fine" style="margin:0 0 6px">The full <a class="ilink" href="https://michaelwaltripbrewing.com">Michael Waltrip Brewing Co.</a> lineup, on draft. Rate the pours on <a class="ilink" href="https://untappd.com/MichaelWaltripBrewing">Untappd</a>.</p>
+              <ul class="beerlist"><li>Bristol Sunshine · Tangerine Ale · 4.5%</li><li>High Banx</li></ul>
             </div>
           </div>
           <p class="fine" style="margin-top:14px">The Michael Waltrip Signature Bar is a partnership with <a class="ilink" href="https://waltripbrands.com">Waltrip Brands</a>.</p>
@@ -590,6 +597,24 @@
         return '<div class="lrrow'+(x.h?' home':'')+'"><span class="lrw">'+when+'</span><span class="lro"><span class="lrtm">'+x.tm+'</span>'+who+'</span><span class="lrt">'+x.t+'</span></div>';
       }).join('');
     }).catch(function(){ el.innerHTML='<p class="fine">See the Bears’ schedule on lrbears.com.</p>'; });
+  })();
+
+  // ---- MWB beer flip (cans we have photos of; caption cycles in sync) ----
+  (function(){
+    var pic=document.getElementById('beerPic'); if(!pic) return;
+    var slides=pic.querySelectorAll('.bf');
+    var abvEl=document.getElementById('beerAbv'), nameEl=document.getElementById('beerName');
+    var BEERS=[{a:'8% ABV',n:'<strong>The Big One</strong> · Double Lager'},{a:'4.2% ABV',n:'<strong>Talladega Light</strong>'}];
+    if(slides.length<2) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i=0;
+    setInterval(function(){
+      slides[i].classList.remove('on');
+      i=(i+1)%slides.length;
+      slides[i].classList.add('on');
+      if(abvEl) abvEl.textContent=BEERS[i].a;
+      if(nameEl) nameEl.innerHTML=BEERS[i].n;
+    }, 4500);
   })();
 })();
 </script>
