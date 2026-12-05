@@ -277,12 +277,14 @@
             <div class="beerpic" id="beerPic">
               <img class="bf on" src="photos/tie-breakers-big-one.jpg" alt="A can of Michael Waltrip Brewing Co. The Big One double lager">
               <img class="bf" src="photos/tie-breakers-talladega.jpg" alt="Cans of Michael Waltrip Brewing Co. Talladega Light">
+              <img class="bf" src="photos/tie-breakers-bristol.jpg" alt="A can of Michael Waltrip Brewing Co. Bristol Sunshine tangerine ale">
+              <img class="bf" src="photos/tie-breakers-highbanx.jpg" alt="A Michael Waltrip Brewing Co. glass of High Banx">
             </div>
             <div>
               <div class="abv" id="beerAbv">8% ABV</div>
               <p class="body" id="beerName" style="margin:6px 0 8px"><strong>The Big One</strong> · Double Lager</p>
               <p class="fine" style="margin:0 0 6px">The full <a class="ilink" href="https://michaelwaltripbrewing.com">Michael Waltrip Brewing Co.</a> lineup, on draft. Rate the pours on <a class="ilink" href="https://untappd.com/MichaelWaltripBrewing">Untappd</a>.</p>
-              <ul class="beerlist"><li>Bristol Sunshine · Tangerine Ale · 4.5%</li><li>High Banx</li></ul>
+              <ul class="beerlist"><li>The Big One · 8%</li><li>Talladega Light · 4.2%</li><li>Bristol Sunshine · Tangerine Ale · 4.5%</li><li>High Banx</li></ul>
             </div>
           </div>
           <p class="fine" style="margin-top:14px">The Michael Waltrip Signature Bar is a partnership with <a class="ilink" href="https://waltripbrands.com">Waltrip Brands</a>.</p>
@@ -604,7 +606,7 @@
     var pic=document.getElementById('beerPic'); if(!pic) return;
     var slides=pic.querySelectorAll('.bf');
     var abvEl=document.getElementById('beerAbv'), nameEl=document.getElementById('beerName');
-    var BEERS=[{a:'8% ABV',n:'<strong>The Big One</strong> · Double Lager'},{a:'4.2% ABV',n:'<strong>Talladega Light</strong>'}];
+    var BEERS=[{a:'8% ABV',n:'<strong>The Big One</strong> · Double Lager'},{a:'4.2% ABV',n:'<strong>Talladega Light</strong>'},{a:'4.5% ABV',n:'<strong>Bristol Sunshine</strong> · Tangerine Ale'},{a:'On Draft',n:'<strong>High Banx</strong>'}];
     if(slides.length<2) return;
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var i=0;
