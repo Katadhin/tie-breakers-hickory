@@ -1,13 +1,12 @@
 [
-  {"d":"2026-12-04","lg":"CBB","c":"cbb","m":"Harvard at Duke","t":"7:00 PM"},
-  {"d":"2026-12-04","lg":"CFB","c":"cfb","m":"Texas Tech vs Utah","t":"8:00 PM · Big 12 title"},
   {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"Wake Forest vs Miami","t":"12:00 PM · ACC title"},
   {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"Texas vs Georgia","t":"4:00 PM · SEC title"},
   {"d":"2026-12-05","lg":"CFB","c":"cfb","m":"UCLA vs Indiana","t":"8:00 PM · Big Ten title"},
-  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Bengals at Browns","t":"1:00 PM"},
-  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Panthers at Vikings","t":"4:25 PM"},
-  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Bills at Patriots","t":"4:25 PM"},
-  {"d":"2026-12-06","lg":"CBB","c":"cbb","m":"NC State vs Tennessee","t":"7:00 PM"},
-  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Texans at Steelers","t":"8:20 PM · SNF"},
-  {"d":"2026-12-07","lg":"NFL","c":"nfl","m":"Cowboys at Seahawks","t":"8:15 PM · MNF"}
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Detroit at Atlanta","t":"1:00 PM"},
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Cincinnati at Cleveland","t":"1:00 PM"},
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Philadelphia at Arizona","t":"4:05 PM"},
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Carolina at Minnesota","t":"4:25 PM"},
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Buffalo at New England","t":"4:25 PM"},
+  {"d":"2026-12-06","lg":"NFL","c":"nfl","m":"Houston at Pittsburgh","t":"8:20 PM · SNF"},
+  {"d":"2026-12-07","lg":"NFL","c":"nfl","m":"Dallas at Seattle","t":"8:15 PM · MNF"}
 ]
