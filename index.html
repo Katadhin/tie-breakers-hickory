@@ -116,6 +116,8 @@
   .beer .abv{font-family:var(--disp);color:var(--red2);font-size:28px;line-height:1}
   .beerlist{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .beerlist li{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.5px;font-size:14px;background:#241a1e;border:1px solid var(--line);border-radius:30px;padding:6px 13px;color:#e9e9e4}
+  .beerlist li a{color:inherit;text-decoration:none;display:block;margin:-6px -13px;padding:6px 13px}
+  .beerlist li:hover{border-color:var(--red2)}
 
   .buzz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
   @media(max-width:760px){.buzz{grid-template-columns:1fr}}
@@ -282,9 +284,9 @@
             </div>
             <div>
               <div class="abv" id="beerAbv">8% ABV</div>
-              <p class="body" id="beerName" style="margin:6px 0 8px"><strong>The Big One</strong> · Double Lager</p>
+              <p class="body" id="beerName" style="margin:6px 0 8px"><a class="ilink" href="https://untappd.com/b/michael-waltrip-brewing-the-big-one/5370318"><strong>The Big One</strong></a> · Double Lager</p>
               <p class="fine" style="margin:0 0 6px">The full <a class="ilink" href="https://michaelwaltripbrewing.com">Michael Waltrip Brewing Co.</a> lineup, on draft. Rate the pours on <a class="ilink" href="https://untappd.com/MichaelWaltripBrewing">Untappd</a>.</p>
-              <ul class="beerlist"><li>The Big One · 8%</li><li>Talladega Light · 4.2%</li><li>Bristol Sunshine · Tangerine Ale · 4.5%</li><li>High Banx · Hazy IPA · 5.5%</li></ul>
+              <ul class="beerlist"><li><a href="https://untappd.com/b/michael-waltrip-brewing-the-big-one/5370318">The Big One · 8%</a></li><li><a href="https://untappd.com/b/michael-waltrip-brewing-talladega-light/5520580">Talladega Light · 4.2%</a></li><li><a href="https://untappd.com/b/michael-waltrip-brewing-bristol-sunshine-tangerine-ale/5758604">Bristol Sunshine · Tangerine Ale · 4.5%</a></li><li><a href="https://untappd.com/b/michael-waltrip-brewing-high-banx-hazy-ipa/4954276">High Banx · Hazy IPA · 5.5%</a></li></ul>
             </div>
           </div>
           <p class="fine" style="margin-top:14px">The Michael Waltrip Signature Bar is a partnership with <a class="ilink" href="https://waltripbrands.com">Waltrip Brands</a>.</p>
@@ -606,7 +608,13 @@
     var pic=document.getElementById('beerPic'); if(!pic) return;
     var slides=pic.querySelectorAll('.bf');
     var abvEl=document.getElementById('beerAbv'), nameEl=document.getElementById('beerName');
-    var BEERS=[{a:'8% ABV',n:'<strong>The Big One</strong> · Double Lager'},{a:'4.2% ABV',n:'<strong>Talladega Light</strong>'},{a:'4.5% ABV',n:'<strong>Bristol Sunshine</strong> · Tangerine Ale'},{a:'5.5% ABV',n:'<strong>High Banx</strong> · Hazy IPA'}];
+    var U='https://untappd.com/b/';
+    var BEERS=[
+      {a:'8% ABV', u:U+'michael-waltrip-brewing-the-big-one/5370318', nm:'The Big One', st:' · Double Lager'},
+      {a:'4.2% ABV', u:U+'michael-waltrip-brewing-talladega-light/5520580', nm:'Talladega Light', st:''},
+      {a:'4.5% ABV', u:U+'michael-waltrip-brewing-bristol-sunshine-tangerine-ale/5758604', nm:'Bristol Sunshine', st:' · Tangerine Ale'},
+      {a:'5.5% ABV', u:U+'michael-waltrip-brewing-high-banx-hazy-ipa/4954276', nm:'High Banx', st:' · Hazy IPA'}
+    ];
     if(slides.length<2) return;
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var i=0;
@@ -615,7 +623,7 @@
       i=(i+1)%slides.length;
       slides[i].classList.add('on');
       if(abvEl) abvEl.textContent=BEERS[i].a;
-      if(nameEl) nameEl.innerHTML=BEERS[i].n;
+      if(nameEl) nameEl.innerHTML='<a class="ilink" href="'+BEERS[i].u+'"><strong>'+BEERS[i].nm+'</strong></a>'+BEERS[i].st;
     }, 4500);
   })();
 })();
