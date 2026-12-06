@@ -64,6 +64,16 @@
   .hero-logo .tag{font-family:var(--disp);color:#fff;letter-spacing:1px;margin-top:16px;font-size:24px;text-transform:uppercase}
   .hero-logo .tag em{font-style:normal;color:var(--red2)}
   .closurebar{background:var(--red2);color:#fff;text-align:center;font-family:var(--cond);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:14px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.18)}
+  .bearsbug{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:11px;background:rgba(18,14,16,.96);border:1px solid var(--red2);border-radius:12px;padding:10px 14px;box-shadow:0 10px 26px rgba(0,0,0,.45);text-decoration:none;color:#fff;max-width:280px}
+  .bearsbug .bb-logo{width:36px;height:auto;flex:none}
+  .bb-txt{display:flex;flex-direction:column;line-height:1.18}
+  .bb-live{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px;display:flex;align-items:center;gap:7px}
+  .bb-dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;display:inline-block;animation:bbpulse 1.5s infinite}
+  .bb-match{font-family:var(--cond);font-size:15px;margin-top:2px}
+  .bb-where{font-size:11px;color:#c7a7ab;text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+  @keyframes bbpulse{0%,100%{opacity:1}50%{opacity:.25}}
+  @media(prefers-reduced-motion:reduce){.bb-dot{animation:none}}
+  @media(max-width:560px){.bearsbug{left:10px;right:10px;bottom:10px;max-width:none}}
   @media(max-width:560px){.herologo{width:168px;height:168px}}
 
   section{padding:64px 0;border-bottom:1px solid var(--line)}
@@ -213,6 +223,10 @@
 <div id="view-home">
 
   <div id="closureBar" class="closurebar" role="status" hidden></div>
+  <a id="bearsBug" class="bearsbug" href="#home-h" hidden>
+    <img src="photos/lr-bear.png" alt="" class="bb-logo" aria-hidden="true">
+    <span class="bb-txt"><span class="bb-live"><span class="bb-dot" aria-hidden="true"></span>Bears on now</span><span class="bb-match" id="bbMatch"></span><span class="bb-where" id="bbWhere"></span></span>
+  </a>
   <section class="hero-logo" aria-label="Welcome">
     <div class="hero-bg" aria-hidden="true">
       <img src="photos/tie-breakers-wings.jpg" alt="" class="on">
@@ -293,6 +307,7 @@
         </div>
         <figure><img class="frame" src="photos/tie-breakers-waltrip-canvas-z.jpg" alt="A signed Michael Waltrip Brewing Co. canvas on a red checkered-flag background"></figure>
       </div>
+      <img class="band" src="photos/tie-breakers-taps.jpg" alt="Michael Waltrip Brewing tap handles at Tie Breakers: Talladega Light, Bristol Sunshine Tangerine, and High Banx Hazy IPA" style="margin-top:4px">
     </div>
   </section>
 
@@ -339,6 +354,7 @@
       <img class="band" src="photos/tie-breakers-lr-helmet.jpg" alt="A Lenoir-Rhyne football helmet on a steel shelf at Tie Breakers, games playing on the screens behind it">
       <p class="body">We sit a few hundred yards from campus, so the red and white already feels at home. An LR helmet rides the steel above the floor, framed Lenoir-Rhyne jerseys and a supporter pennant run the wall, and the college down the road has a standing seat in the house. On opening night the word was already out: LR is in the house.</p>
       <p class="body">Game day, graduation weekend, or a Tuesday after class, this is the corner by campus. Walk over, pull up a stool, and put the red and white up on the screens.</p>
+      <img class="band" src="photos/tie-breakers-bears-screen.jpg" alt="A Lenoir-Rhyne Bears basketball game on the big screen at Tie Breakers">
       <div class="lrsched">
         <img class="lrwm" src="photos/lr-bear.png" alt="" aria-hidden="true">
         <div class="lrsched-head">
@@ -625,6 +641,29 @@
       if(abvEl) abvEl.textContent=BEERS[i].a;
       if(nameEl) nameEl.innerHTML='<a class="ilink" href="'+BEERS[i].u+'"><strong>'+BEERS[i].nm+'</strong></a>'+BEERS[i].st;
     }, 4500);
+  })();
+
+  // ---- Bears-on-now bug (shows only while an LR game is live) ----
+  (function(){
+    var bug=document.getElementById('bearsBug'); if(!bug) return;
+    var mEl=document.getElementById('bbMatch'), wEl=document.getElementById('bbWhere'), games=null;
+    function nowET(){ var d=new Date(); var x=new Date(d.toLocaleString('en-US',{timeZone:'America/New_York'})); return {k:d.toLocaleDateString('en-CA',{timeZone:'America/New_York'}), m:x.getHours()*60+x.getMinutes()}; }
+    function tmin(t){ var m=/(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t||''); if(!m) return null; var h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12; return h*60+(+m[2]); }
+    function check(){
+      if(location.hash==='#privacy'||location.hash==='#terms'){ bug.hidden=true; return; }
+      if(!games){ bug.hidden=true; return; }
+      var n=nowET(), live=null, bestS=-1;
+      for(var i=0;i<games.length;i++){ var g=games[i]; if(g.d!==n.k) continue; var s=tmin(g.t); if(s===null) continue; if(n.m>=s-10 && n.m<=s+150 && s>bestS){ live=g; bestS=s; } }
+      if(live){
+        var tag = live.tm==='W' ? ' (W)' : (live.tm==='M' ? ' (M)' : '');
+        mEl.textContent=(live.h?('vs '+live.opp):('at '+live.opp))+tag;
+        wEl.textContent=live.h?'At Shuford Arena':'On the screens';
+        bug.hidden=false;
+      } else { bug.hidden=true; }
+    }
+    fetch('lr-games.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(Array.isArray(j)){ games=j; check(); } }).catch(function(){});
+    window.addEventListener('hashchange', check);
+    setInterval(check, 60000);
   })();
 })();
 </script>
