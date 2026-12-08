@@ -1,10 +1,10 @@
 [
-  {"d":"2026-12-07","lg":"NFL","c":"nfl","m":"Dallas at Seattle","t":"8:15 PM · MNF"},
-  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Houston at Alabama","t":"6:30 PM"},
+  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Alabama at Houston","t":"6:30 PM · Jimmy V"},
+  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Mississippi Valley State at UConn","t":"7:00 PM"},
   {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Hampton at Wake Forest","t":"7:00 PM"},
-  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Mississippi Valley State at Connecticut","t":"7:00 PM"},
   {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Bryant at Kentucky","t":"7:30 PM"},
-  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Duke at Georgia","t":"9:00 PM"},
+  {"d":"2026-12-08","lg":"CBB","c":"cbb","m":"Georgia at Duke","t":"9:00 PM · Jimmy V"},
   {"d":"2026-12-09","lg":"CBB","c":"cbb","m":"Campbell at Davidson","t":"7:30 PM"},
-  {"d":"2026-12-10","lg":"NFL","c":"nfl","m":"Minnesota at New England","t":"8:15 PM · TNF"}
+  {"d":"2026-12-10","lg":"NFL","c":"nfl","m":"Minnesota at New England","t":"8:15 PM · TNF"},
+  {"d":"2026-12-11","lg":"CBB","c":"cbb","m":"UNCG at NC State","t":"7:00 PM"}
 ]
