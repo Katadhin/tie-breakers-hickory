@@ -1,12 +1,12 @@
 [
-  {"d":"2026-12-10","lg":"NFL","c":"nfl","m":"Minnesota at New England","t":"8:15 PM · TNF"},
-  {"d":"2026-12-11","lg":"CBB","c":"cbb","m":"UNCG at NC State","t":"7:00 PM"},
+  {"d":"2026-12-11","lg":"CBB","c":"cbb","m":"UNC Greensboro at NC State","t":"7:00 PM"},
+  {"d":"2026-12-12","lg":"CBB","c":"cbb","m":"North Carolina at Georgetown","t":"12:00 PM"},
   {"d":"2026-12-12","lg":"CFB","c":"cfb","m":"Army vs Navy","t":"3:00 PM"},
-  {"d":"2026-12-12","lg":"CBB","c":"cbb","m":"North Carolina at Georgetown","t":"5:00 PM"},
   {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"New Orleans at Carolina","t":"1:00 PM"},
   {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Kansas City at Cincinnati","t":"1:00 PM"},
   {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Indianapolis at Philadelphia","t":"1:00 PM"},
-  {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Los Angeles Rams at San Francisco","t":"4:25 PM"},
   {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"New York Giants at Seattle","t":"4:25 PM"},
-  {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Buffalo at Green Bay","t":"8:20 PM · SNF"}
+  {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Los Angeles Rams at San Francisco","t":"4:25 PM"},
+  {"d":"2026-12-13","lg":"NFL","c":"nfl","m":"Buffalo at Green Bay","t":"8:20 PM · SNF"},
+  {"d":"2026-12-14","lg":"NFL","c":"nfl","m":"Pittsburgh at Jacksonville","t":"8:15 PM · MNF"}
 ]
