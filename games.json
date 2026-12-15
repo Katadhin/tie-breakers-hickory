@@ -1,10 +1,13 @@
 [
-  {"d":"2026-12-14","lg":"NFL","c":"nfl","m":"Pittsburgh at Jacksonville","t":"8:15 PM · MNF"},
   {"d":"2026-12-15","lg":"CFB","c":"cfb","m":"Kennesaw State vs Tulsa","t":"5:30 PM · Salute to Veterans Bowl"},
   {"d":"2026-12-15","lg":"CBB","c":"cbb","m":"Campbell at Duke","t":"7:00 PM"},
   {"d":"2026-12-15","lg":"CBB","c":"cbb","m":"North Carolina vs NC State","t":"7:00 PM · Tobacco Road Classic"},
-  {"d":"2026-12-15","lg":"CFB","c":"cfb","m":"North Texas vs Buffalo","t":"9:00 PM · Frisco Football Classic"},
+  {"d":"2026-12-15","lg":"CBB","c":"cbb","m":"Gardner-Webb at Wake Forest","t":"9:00 PM"},
+  {"d":"2026-12-15","lg":"CFB","c":"cfb","m":"Buffalo vs North Texas","t":"9:00 PM · Frisco Football Classic"},
   {"d":"2026-12-16","lg":"CFB","c":"cfb","m":"South Alabama vs Fresno State","t":"7:30 PM · San Juan Bowl"},
   {"d":"2026-12-17","lg":"CBB","c":"cbb","m":"Grambling State at Duke","t":"8:00 PM"},
-  {"d":"2026-12-17","lg":"NFL","c":"nfl","m":"San Francisco at Los Angeles Chargers","t":"8:15 PM · TNF"}
+  {"d":"2026-12-17","lg":"NFL","c":"nfl","m":"San Francisco at Los Angeles Chargers","t":"8:15 PM · TNF"},
+  {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"UConn vs Florida Atlantic","t":"11:00 AM · Boca Raton Bowl"},
+  {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"Cincinnati vs Alabama","t":"2:30 PM · Gasparilla Bowl"},
+  {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"Indiana at BYU","t":"8:00 PM · CFP First Round"}
 ]
