@@ -162,6 +162,7 @@
   .lrsched-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .lrhead-l{display:flex;align-items:center;gap:10px}
   .lrbear{width:42px;height:auto;flex:none}
+  .game .lrmark{margin-left:auto;width:30px;height:auto;flex:none;opacity:.92;align-self:center}
   .lrgames{font-family:var(--cond);font-size:16px}
   .lrrow{display:grid;grid-template-columns:96px 1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:#d3d3ce}
   .lrrow.home{color:#fff}
@@ -522,7 +523,8 @@
              : mode==='today' ? '<span class="live">Tonight</span> · '+esc(g.t)
              : '<span class="day">'+esc(dlabel(g.d))+'</span> · '+esc(g.t);
     return '<div class="game'+(mode==='future'?'':' hot')+(mode==='live'?' liveon':'')+(g.c==='lr'?' lr':'')+'"><span class="lg '+c+'">'+esc(g.lg)+'</span>'
-      +'<div><div class="matchup">'+esc(g.m)+'</div><div class="when">'+when+'</div></div></div>';
+      +'<div><div class="matchup">'+esc(g.m)+'</div><div class="when">'+when+'</div></div>'
+      +(g.c==='lr'?'<img class="lrmark" src="photos/lr-bear.png" alt="Lenoir-Rhyne Bears" title="Lenoir-Rhyne">':'')+'</div>';
   }
   function render(GAMES){
     var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
