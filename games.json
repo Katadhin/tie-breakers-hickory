@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-16","lg":"CFB","c":"cfb","m":"South Alabama vs Fresno State","t":"7:30 PM · San Juan Bowl"},
   {"d":"2026-12-17","lg":"CBB","c":"cbb","m":"Grambling State at Duke","t":"8:00 PM"},
   {"d":"2026-12-17","lg":"NFL","c":"nfl","m":"San Francisco at Los Angeles Chargers","t":"8:15 PM · TNF"},
-  {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"UConn vs Florida Atlantic","t":"11:00 AM · Boca Raton Bowl"},
   {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"Cincinnati vs Alabama","t":"2:30 PM · Gasparilla Bowl"},
   {"d":"2026-12-18","lg":"CFB","c":"cfb","m":"Indiana at BYU","t":"8:00 PM · CFP First Round"},
   {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Iowa at Tennessee","t":"12:00 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Boise State at Texas","t":"3:30 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"CBB","c":"cbb","m":"Wake Forest vs West Virginia","t":"3:45 PM · Greensboro"},
+  {"d":"2026-12-19","lg":"CBB","c":"cbb","m":"North Carolina vs Kentucky","t":"2:30 PM · CBS Sports Classic"},
   {"d":"2026-12-19","lg":"NFL","c":"nfl","m":"Seattle at Philadelphia","t":"5:00 PM"},
   {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Texas Tech at Miami","t":"7:30 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"NFL","c":"nfl","m":"Chicago at Buffalo","t":"8:20 PM"}
+  {"d":"2026-12-19","lg":"NFL","c":"nfl","m":"Chicago at Buffalo","t":"8:20 PM"},
+  {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Cincinnati at Carolina","t":"1:00 PM"},
+  {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Baltimore at Pittsburgh","t":"1:00 PM"},
+  {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Dallas at Los Angeles Rams","t":"4:25 PM"}
 ]
