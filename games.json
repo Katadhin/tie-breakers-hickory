@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Iowa at Tennessee","t":"12:00 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"CBB","c":"cbb","m":"North Carolina vs Kentucky","t":"2:30 PM · CBS Sports Classic"},
-  {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Boise State at Texas","t":"3:30 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"NFL","c":"nfl","m":"Seattle at Philadelphia","t":"5:00 PM"},
-  {"d":"2026-12-19","lg":"CFB","c":"cfb","m":"Texas Tech at Miami","t":"7:30 PM · CFP First Round"},
-  {"d":"2026-12-19","lg":"NFL","c":"nfl","m":"Chicago at Buffalo","t":"8:20 PM"},
   {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Cincinnati at Carolina","t":"1:00 PM"},
+  {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Baltimore at Pittsburgh","t":"1:00 PM"},
+  {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Indianapolis at Tennessee","t":"1:00 PM"},
   {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Dallas at Los Angeles Rams","t":"4:25 PM"},
   {"d":"2026-12-20","lg":"NFL","c":"nfl","m":"Detroit at Minnesota","t":"8:20 PM · SNF"},
   {"d":"2026-12-21","lg":"CFB","c":"cfb","m":"Appalachian State vs Middle Tennessee","t":"11:00 AM · Myrtle Beach Bowl"},
+  {"d":"2026-12-21","lg":"CBB","c":"cbb","m":"Duke vs Texas Tech","t":"7:00 PM · Madison Square Garden"},
   {"d":"2026-12-21","lg":"CBB","c":"cbb","m":"The Citadel at North Carolina","t":"8:00 PM"},
-  {"d":"2026-12-21","lg":"NFL","c":"nfl","m":"New England at Kansas City","t":"8:15 PM · MNF"}
+  {"d":"2026-12-21","lg":"NFL","c":"nfl","m":"New England at Kansas City","t":"8:15 PM · MNF"},
+  {"d":"2026-12-22","lg":"CBB","c":"cbb","m":"Alabama A&M at NC State","t":"1:00 PM"},
+  {"d":"2026-12-22","lg":"CFB","c":"cfb","m":"Washington vs Arizona State","t":"8:30 PM · Independence Bowl"},
+  {"d":"2026-12-23","lg":"CFB","c":"cfb","m":"Oregon State vs Stanford","t":"7:30 PM · Poinsettia Bowl"}
 ]
