@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-23","lg":"CFB","c":"cfb","m":"Louisiana vs Jacksonville State","t":"2:00 PM · New Orleans Bowl"},
-  {"d":"2026-12-23","lg":"CFB","c":"cfb","m":"UTSA vs Air Force","t":"5:30 PM · Armed Forces Bowl"},
-  {"d":"2026-12-23","lg":"CFB","c":"cfb","m":"Stanford vs Oregon State","t":"7:30 PM · Poinsettia Bowl"},
-  {"d":"2026-12-23","lg":"CFB","c":"cfb","m":"Liberty vs New Mexico","t":"9:00 PM · Frisco Bowl"},
   {"d":"2026-12-24","lg":"CFB","c":"cfb","m":"Wyoming vs Tulane","t":"2:30 PM · New Mexico Bowl"},
+  {"d":"2026-12-24","lg":"CFB","c":"cfb","m":"San Diego State vs UNLV","t":"7:00 PM · Hawaii Bowl"},
   {"d":"2026-12-24","lg":"NFL","c":"nfl","m":"Houston at Philadelphia","t":"8:15 PM · Christmas Eve"},
   {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"Green Bay at Chicago","t":"1:00 PM · Christmas"},
   {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"Buffalo at Denver","t":"4:30 PM · Christmas"},
   {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"LA Rams at Seattle","t":"8:15 PM · Christmas"},
+  {"d":"2026-12-26","lg":"CFB","c":"cfb","m":"Virginia vs Northwestern","t":"12:00 PM · Pinstripe Bowl"},
   {"d":"2026-12-26","lg":"CFB","c":"cfb","m":"Illinois vs North Carolina","t":"3:30 PM · Duke's Mayo Bowl"},
   {"d":"2026-12-26","lg":"NFL","c":"nfl","m":"Cincinnati at Indianapolis","t":"4:30 PM"},
-  {"d":"2026-12-26","lg":"NFL","c":"nfl","m":"Washington at Minnesota","t":"8:00 PM"}
+  {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"Carolina at Pittsburgh","t":"1:00 PM"},
+  {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"San Francisco at Kansas City","t":"4:25 PM"},
+  {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"Jacksonville at Dallas","t":"8:20 PM"}
 ]
