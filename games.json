@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"Green Bay at Chicago","t":"1:00 PM · Christmas"},
-  {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"Buffalo at Denver","t":"4:30 PM · Christmas"},
-  {"d":"2026-12-25","lg":"NFL","c":"nfl","m":"LA Rams at Seattle","t":"8:15 PM · Christmas"},
   {"d":"2026-12-26","lg":"CFB","c":"cfb","m":"Virginia vs Northwestern","t":"12:00 PM · Pinstripe Bowl"},
   {"d":"2026-12-26","lg":"CFB","c":"cfb","m":"Illinois vs North Carolina","t":"3:30 PM · Duke's Mayo Bowl"},
   {"d":"2026-12-26","lg":"NFL","c":"nfl","m":"Cincinnati at Indianapolis","t":"4:30 PM"},
+  {"d":"2026-12-26","lg":"NFL","c":"nfl","m":"Washington at Minnesota","t":"8:00 PM"},
   {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"Carolina at Pittsburgh","t":"1:00 PM"},
   {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"San Francisco at Kansas City","t":"4:25 PM"},
   {"d":"2026-12-27","lg":"NFL","c":"nfl","m":"Jacksonville at Dallas","t":"8:20 PM"},
   {"d":"2026-12-28","lg":"CFB","c":"cfb","m":"Army vs Virginia Tech","t":"2:00 PM · Military Bowl"},
   {"d":"2026-12-28","lg":"CFB","c":"cfb","m":"Duke vs Arizona","t":"5:00 PM · Holiday Bowl"},
-  {"d":"2026-12-28","lg":"NFL","c":"nfl","m":"NY Giants at Detroit","t":"8:15 PM"}
+  {"d":"2026-12-28","lg":"NFL","c":"nfl","m":"NY Giants at Detroit","t":"8:15 PM"},
+  {"d":"2026-12-29","lg":"CFB","c":"cfb","m":"Oklahoma State vs Clemson","t":"5:30 PM · Pop-Tarts Bowl"},
+  {"d":"2026-12-29","lg":"CBB","c":"cbb","m":"NC State at Miami","t":"8:00 PM"}
 ]
