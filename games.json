@@ -1,14 +1,14 @@
 [
-  {"d":"2026-12-28","lg":"CFB","c":"cfb","m":"Virginia Tech vs Army","t":"2:00 PM · Military Bowl"},
-  {"d":"2026-12-28","lg":"CFB","c":"cfb","m":"Duke vs Arizona","t":"5:00 PM · Holiday Bowl"},
-  {"d":"2026-12-28","lg":"NFL","c":"nfl","m":"NY Giants at Detroit","t":"8:15 PM · Monday Night"},
   {"d":"2026-12-29","lg":"CFB","c":"cfb","m":"East Carolina vs South Carolina","t":"2:00 PM · Birmingham Bowl"},
   {"d":"2026-12-29","lg":"CFB","c":"cfb","m":"Clemson vs Oklahoma State","t":"5:30 PM · Pop-Tarts Bowl"},
-  {"d":"2026-12-29","lg":"CBB","c":"cbb","m":"NC State at Miami","t":"8:00 PM"},
   {"d":"2026-12-29","lg":"CFB","c":"cfb","m":"Houston vs Oregon","t":"9:00 PM · Alamo Bowl"},
   {"d":"2026-12-30","lg":"CFB","c":"cfb","m":"Louisville vs Auburn","t":"11:30 AM · Gator Bowl"},
-  {"d":"2026-12-30","lg":"CFB","c":"cfb","m":"Penn State vs Kentucky","t":"3:00 PM · Music City Bowl"},
+  {"d":"2026-12-30","lg":"CBB","c":"cbb","m":"California at North Carolina","t":"4:00 PM"},
   {"d":"2026-12-30","lg":"CFB","c":"cfb","m":"Miami (FL) vs Utah","t":"7:30 PM · CFP Quarterfinal (Fiesta Bowl)"},
-  {"d":"2026-12-31","lg":"CFB","c":"cfb","m":"SMU vs UCLA","t":"2:00 PM · Sun Bowl"},
-  {"d":"2026-12-31","lg":"NFL","c":"nfl","m":"Baltimore at Cincinnati","t":"8:15 PM"}
+  {"d":"2026-12-31","lg":"CFB","c":"cfb","m":"Florida vs Nebraska","t":"12:00 PM · ReliaQuest Bowl"},
+  {"d":"2026-12-31","lg":"CFB","c":"cfb","m":"USC vs Ole Miss","t":"3:45 PM · Las Vegas Bowl"},
+  {"d":"2026-12-31","lg":"NFL","c":"nfl","m":"Baltimore at Cincinnati","t":"8:15 PM"},
+  {"d":"2027-01-01","lg":"CFB","c":"cfb","m":"Notre Dame vs Iowa","t":"12:00 PM · CFP Quarterfinal (Cotton Bowl)"},
+  {"d":"2027-01-01","lg":"CFB","c":"cfb","m":"Georgia vs BYU","t":"4:00 PM · CFP Quarterfinal (Peach Bowl)"},
+  {"d":"2027-01-01","lg":"CFB","c":"cfb","m":"Wake Forest vs Texas","t":"8:00 PM · CFP Quarterfinal (Rose Bowl)"}
 ]
